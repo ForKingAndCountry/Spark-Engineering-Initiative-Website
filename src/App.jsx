@@ -29,7 +29,7 @@ useEffect(() => {
       <img 
         src="/spark-logo.png" 
         alt="Spark Engineering Initiative" 
-        className="h-20 w-auto" 
+        className="h-15 w-auto" 
       />
     </div>
 
@@ -50,7 +50,7 @@ useEffect(() => {
   </div>
 </nav>
 
-     {/* Hero Section - 3 Slide Auto Slideshow */}
+    {/* Hero Section - 3 Slides with Custom Content per Slide */}
 <section className="relative min-h-screen flex items-center overflow-hidden">
 
   {/* Slides */}
@@ -68,18 +68,22 @@ useEffect(() => {
       className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${currentSlide === 1 ? 'opacity-100' : 'opacity-0'}`}
     />
 
-    {/* Slide 3: Programs Banner */}
-    <img 
-      src="/programs-banner.png" 
-      alt="Current Programs" 
-      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${currentSlide === 2 ? 'opacity-100' : 'opacity-0'}`}
-    />
+    {/* Slide 3: Programs Banner - Darker Overlay for Readability */}
+    <div className={`absolute inset-0 transition-opacity duration-1000 ${currentSlide === 2 ? 'opacity-100' : 'opacity-0'}`}>
+      <img 
+        src="/programs-banner.png" 
+        alt="Current Programs" 
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      {/* Dark overlay to reduce image intensity and improve readability */}
+      {/* <div className="absolute inset-0 bg-black/70"></div> */}
+    </div>
   </div>
 
   {/* Content Overlay */}
   <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20 w-full">
 
-    {/* Headline & Subheadline - ONLY on Slide 1 */}
+    {/* ==================== SLIDE 1 ==================== */}
     {currentSlide === 0 && (
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -90,50 +94,61 @@ useEffect(() => {
           Building Engineers<br />
           <span className="text-[#f59e0b]">Who Can Build.</span>
         </h1>
-
         <p className="text-xl md:text-2xl text-[#a3a3a3] max-w-2xl mx-auto mb-12">
           The Spark Engineering Initiative — bridging the gap between classroom theory and real-world engineering in Liberia and across Africa.
         </p>
       </motion.div>
     )}
 
-    {/* CTA Buttons - Visible on ALL slides */}
-    <div className="flex flex-col sm:flex-row gap-5 justify-center">
-      <button 
-        onClick={() => scrollToSection('support')}
-        className="bg-[#f59e0b] hover:bg-[#d97706] text-black px-10 py-4 rounded text-lg font-semibold flex items-center justify-center gap-3 group"
-      >
-        Get Involved <ArrowRight className="group-hover:translate-x-1 transition" />
-      </button>
-      <button 
-        onClick={() => scrollToSection('about')}
-        className="border border-[#f59e0b] text-[#f59e0b] hover:bg-white/10 px-10 py-4 rounded text-lg font-medium transition"
-      >
-        Learn More ↓
-      </button>
-    </div>
+    {/* ==================== SLIDE 2 ==================== */}
+    {currentSlide === 1 && (
+      <div className="mb-12">
+        <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">Hands-On Engineering</h2>
+        <p className="text-xl text-[#f5f5f5]">Real skills. Real projects. Real future.</p>
+      </div>
+    )}
+
+    {/* ==================== SLIDE 3 (Programs Banner) ==================== */}
+    {currentSlide === 2 && (
+      <div className="mb-12">
+        {/* <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">Current Programs</h2>
+        <p className="text-xl text-[#f5f5f5] max-w-lg mx-auto">
+          Join our hands-on workshops and build real engineering solutions
+        </p> */}
+      </div>
+    )}
+
+    {/* CTA Buttons - Only on Slide 1 and Slide 2 */}
+    {(currentSlide === 0 || currentSlide === 1) && (
+      <div className="flex flex-col sm:flex-row gap-5 justify-center">
+        <button 
+          onClick={() => scrollToSection('support')}
+          className="bg-[#f59e0b] hover:bg-[#d97706] text-black px-10 py-4 rounded text-lg font-semibold flex items-center justify-center gap-3 group"
+        >
+          Get Involved <ArrowRight className="group-hover:translate-x-1 transition" />
+        </button>
+        <button 
+          onClick={() => scrollToSection('about')}
+          className="border border-[#f59e0b] text-[#f59e0b] hover:bg-white/10 px-10 py-4 rounded text-lg font-medium transition"
+        >
+          Learn More ↓
+        </button>
+      </div>
+    )}
   </div>
 
-  {/* Slide Indicators (3 dots) */}
+  {/* Slide Indicators */}
   <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-4 z-20">
-    <button 
-      onClick={() => setCurrentSlide(0)}
-      className={`w-3 h-3 rounded-full transition-all ${currentSlide === 0 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`}
-    />
-    <button 
-      onClick={() => setCurrentSlide(1)}
-      className={`w-3 h-3 rounded-full transition-all ${currentSlide === 1 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`}
-    />
-    <button 
-      onClick={() => setCurrentSlide(2)}
-      className={`w-3 h-3 rounded-full transition-all ${currentSlide === 2 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`}
-    />
+    <button onClick={() => setCurrentSlide(0)} className={`w-3 h-3 rounded-full transition-all ${currentSlide === 0 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`} />
+    <button onClick={() => setCurrentSlide(1)} className={`w-3 h-3 rounded-full transition-all ${currentSlide === 1 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`} />
+    <button onClick={() => setCurrentSlide(2)} className={`w-3 h-3 rounded-full transition-all ${currentSlide === 2 ? 'bg-[#f59e0b] scale-125' : 'bg-white/40 hover:bg-white/60'}`} />
   </div>
 
   <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-3xl z-20 text-white/70">
     ↓
   </div>
 </section>
+
 
       {/* The Challenge */}
       <section className="py-24 border-b border-[#2a2a2a]">
